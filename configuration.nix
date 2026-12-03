@@ -1,0 +1,32 @@
+{ ... }:
+
+{
+  imports = [
+    ./hardware-configuration.nix
+    ./modules/boot.nix
+    ./modules/desktop.nix
+    ./modules/hardware.nix
+    ./modules/fonts.nix
+    ./services/rclone.nix
+    ./packages/base.nix
+    ./packages/cli.nix
+    ./packages/desktop.nix
+    ./packages/development.nix
+    ./packages/con.nix
+    ./packages/flakes.nix
+    ./modules/spicetify.nix
+  ];
+
+  networking.hostName = "nixos";
+  networking.networkmanager.enable = true;
+
+  time.timeZone = "Asia/Kathmandu";
+  i18n.defaultLocale = "en_US.UTF-8";
+
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
+
+  system.stateVersion = "26.05";
+}

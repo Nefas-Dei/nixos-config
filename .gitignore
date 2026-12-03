@@ -1,0 +1,23 @@
+# Nix build symlinks
+result
+result-*
+
+# Direnv / local development caches
+.direnv/
+.envrc
+
+# Editor & OS temporary files
+*.swp
+*.swo
+*~
+.DS_Store
+.vscode/
+.idea/
+.zed/
+
+# Unencrypted secrets & keys (prefer agenix or sops-nix instead)
+*.key
+*.pem
+*.priv
+secrets.yaml
+secrets.nix
