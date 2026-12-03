@@ -10,8 +10,8 @@
         alsaSupport = true;
       })
 
-      layan-gtk-theme
-      gtk-engine-murrine
+      # layan-gtk-theme
+      # gtk-engine-murrine
       xfce4-clipman-plugin
       xfce4-screenshooter
       rofi
