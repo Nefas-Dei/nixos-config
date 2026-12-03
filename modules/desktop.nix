@@ -33,8 +33,8 @@
     greeters.gtk = {
       enable = true;
       theme = {
-        name = "Layan-Dark";
-        package = pkgs.layan-gtk-theme;
+        name = "Adwaita-dark";
+        package = pkgs.gnome-themes-extra;
       };
       iconTheme = {
         name = "Tela-circle-dark";
