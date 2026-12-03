@@ -2,7 +2,7 @@
   description = "NixOS configuration for nixos";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     thorium.url = "github:Rishabh5321/custom-packages-flake";
 
     spicetify-nix = {
