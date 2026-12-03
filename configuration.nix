@@ -29,4 +29,10 @@
   ];
 
   system.stateVersion = "26.05";
+  nix.settings = {
+    http-connections = 8;
+    max-substitution-jobs = 4;
+    download-attempts = 10;
+    stalled-download-timeout = 600;
+  };
 }
