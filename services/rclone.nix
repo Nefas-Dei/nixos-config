@@ -64,12 +64,14 @@
 {
   programs.fuse.userAllowOther = true;
 
+  # Create mountpoint directories with user ownership
   systemd.tmpfiles.rules = [
     "d /mnt/cloud 0755 idleshade users -"
     "d /mnt/cloud/GoogleDrive 0755 idleshade users -"
     "d /mnt/cloud/GoogleDrive-Shared 0755 idleshade users -"
   ];
 
+  # Google Drive and Shared with Me mounts
   systemd.user.services.rclone-gdrive = {
     description = "Google Drive via rclone";
     after = [ "network-online.target" ];
@@ -78,17 +80,23 @@
 
     serviceConfig = {
       Type = "notify";
+
+      Environment = "PATH=/run/wrappers/bin:/run/current-system/sw/bin";
+
       ExecStartPre = "${pkgs.coreutils}/bin/mkdir -p /mnt/cloud/GoogleDrive";
+
       ExecStart = ''
         ${pkgs.rclone}/bin/rclone mount drive: /mnt/cloud/GoogleDrive \
+          --drive-export-formats docx,xlsx,pptx,svg \
           --vfs-cache-mode full \
           --vfs-cache-max-size 5G \
           --vfs-cache-max-age 24h \
           --dir-cache-time 72h \
-          --buffer-size 32M \
-          --drive-export-formats desktop
+          --buffer-size 32M
       '';
-      ExecStop = "/run/wrappers/bin/fusermount -u /mnt/cloud/GoogleDrive";
+
+      ExecStop = "/run/wrappers/bin/fusermount3 -u /mnt/cloud/GoogleDrive";
+
       Restart = "on-failure";
       RestartSec = "5s";
     };
@@ -102,18 +110,23 @@
 
     serviceConfig = {
       Type = "notify";
+
+      Environment = "PATH=/run/wrappers/bin:/run/current-system/sw/bin";
+
       ExecStartPre = "${pkgs.coreutils}/bin/mkdir -p /mnt/cloud/GoogleDrive-Shared";
+
       ExecStart = ''
         ${pkgs.rclone}/bin/rclone mount drive: /mnt/cloud/GoogleDrive-Shared \
           --drive-shared-with-me \
+          --drive-export-formats docx,xlsx,pptx,svg \
           --vfs-cache-mode full \
           --vfs-cache-max-size 5G \
           --vfs-cache-max-age 24h \
           --dir-cache-time 72h \
-          --buffer-size 32M \
-          --drive-export-formats desktop
+          --buffer-size 32M
       '';
-      ExecStop = "/run/wrappers/bin/fusermount -u /mnt/cloud/GoogleDrive-Shared";
+      ExecStop = "/run/wrappers/bin/fusermount3 -u /mnt/cloud/GoogleDrive-Shared";
+
       Restart = "on-failure";
       RestartSec = "5s";
     };

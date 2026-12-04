@@ -35,6 +35,7 @@
       maim
       imagemagick
       gammastep
+      caffeine-ng
     ]
   )
   # ++ [
