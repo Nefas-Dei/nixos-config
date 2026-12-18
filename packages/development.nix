@@ -14,6 +14,8 @@
       clang
       clang-tools
       nil
+      odin
+      gh
     ]
   );
 }

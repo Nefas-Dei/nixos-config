@@ -1,6 +1,8 @@
 { pkgs, ... }:
 
 {
+  environment.sessionVariables.TZ = "Asia/Kathmandu";
+
   xdg.portal = {
     enable = true;
     extraPortals = [ pkgs.xdg-desktop-portal-gtk ];

@@ -15,6 +15,7 @@
     ./packages/con.nix
     ./packages/flakes.nix
     ./modules/spicetify.nix
+    ./modules/network.nix
   ];
 
   networking.hostName = "nixos";

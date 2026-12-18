@@ -5,6 +5,8 @@
     with pkgs;
     [
       onlyoffice-desktopeditors
+      obsidian
+      evince
     ]
   );
 }
