@@ -7,6 +7,7 @@
       onlyoffice-desktopeditors
       obsidian
       evince
+      libreoffice-fresh
     ]
   );
 }
