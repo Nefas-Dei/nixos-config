@@ -14,6 +14,7 @@
       zsh-syntax-highlighting
       zoxide
       rclone
+      poppler_utils
     ]
   );
 
