@@ -36,6 +36,14 @@
       imagemagick
       gammastep
       caffeine-ng
+
+      # Panels
+      xfce4-whiskermenu-plugin
+      xfce4-genmon-plugin
+      xfce4-pulseaudio-plugin
+      xfce4-docklike-plugin
+      xfce4-places-plugin
+
     ]
   )
   # ++ [
