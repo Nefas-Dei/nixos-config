@@ -7,6 +7,7 @@
       nerd-fonts.jetbrains-mono
       font-awesome
       noto-fonts-color-emoji
+      corefonts
     ];
 
     fontconfig = {
