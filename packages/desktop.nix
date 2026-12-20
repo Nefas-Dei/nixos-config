@@ -27,7 +27,7 @@
       nerd-fonts.jetbrains-mono
       cava
       eww
-      dunst
+      # dunst
       jq
       xinput
       brightnessctl
