@@ -26,7 +26,7 @@
       libnotify
       nerd-fonts.jetbrains-mono
       cava
-      eww
+
       # dunst
       jq
       xinput

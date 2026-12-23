@@ -23,7 +23,7 @@
       opencode
       kitty
       rofi
-      polybar
+
       qogir-icon-theme
       tela-circle-icon-theme
       neovim

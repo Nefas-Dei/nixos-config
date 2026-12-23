@@ -20,6 +20,7 @@
 
   networking.hostName = "nixos";
   networking.networkmanager.enable = true;
+  programs.nix-ld.enable = true;
 
   time.timeZone = "Asia/Kathmandu";
   i18n.defaultLocale = "en_US.UTF-8";

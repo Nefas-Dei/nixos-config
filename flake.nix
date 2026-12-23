@@ -4,6 +4,10 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     thorium.url = "github:Rishabh5321/custom-packages-flake";
+    rustidian = {
+      url = "github:Nefas-Dei/rustidian/nix-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     spicetify-nix = {
       url = "github:Gerg-L/spicetify-nix";
